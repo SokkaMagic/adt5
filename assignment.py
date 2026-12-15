@@ -1,26 +1,45 @@
-# You can remove 'pass' if you written code in the function
-# Do NOT use .append() or .pop() inside the Enqueue and Dequeue functions - move the pointers yourself.
 
 # Exercise 1 - Linear queue
 LinearQueue = []
 LinearHead = -1
 LinearTail = -1
-# Write code here to fill LinearQueue with 8 elements, all "" (empty string)
+
+for x in range(8):
+    LinearQueue.append("")
 
 
 def LinearEnqueue(Name):
-    # Write your code here
-    pass
+    global LinearQueue, LinearHead, LinearTail
+
+    if LinearTail == 7:
+        return False
+
+    LinearTail = LinearTail + 1
+    LinearQueue[LinearTail] = Name
+
+    if LinearHead == -1:
+        LinearHead = 0
+
+    return True
 
 
 def LinearDequeue():
-    # Write your code here
-    pass
+    global LinearQueue, LinearHead, LinearTail
+
+    if LinearHead == -1 or LinearHead > LinearTail:
+        return ""
+
+    Name = LinearQueue[LinearHead]
+    LinearHead = LinearHead + 1
+
+    return Name
 
 
 def LinearCount():
-    # Write your code here
-    pass
+    if LinearHead == -1 or LinearHead > LinearTail:
+        return 0
+
+    return LinearTail - LinearHead + 1
 
 
 # Exercise 2 - Circular queue
@@ -28,31 +47,87 @@ CircularQueue = []
 CircularHead = -1
 CircularTail = -1
 NumberItems = 0
-# Write code here to fill CircularQueue with 5 elements, all "" (empty string)
+
+for x in range(5):
+    CircularQueue.append("")
 
 
 def CircularEnqueue(Name):
-    # Write your code here
-    pass
+    global CircularQueue, CircularHead, CircularTail, NumberItems
+
+    if NumberItems == 5:
+        return False
+
+    if NumberItems == 0:
+        CircularHead = 0
+        CircularTail = 0
+    else:
+        CircularTail = CircularTail + 1
+
+        if CircularTail == 5:
+            CircularTail = 0
+
+    CircularQueue[CircularTail] = Name
+    NumberItems = NumberItems + 1
+
+    return True
 
 
 def CircularDequeue():
-    # Write your code here
-    pass
+    global CircularQueue, CircularHead, CircularTail, NumberItems
+
+    if NumberItems == 0:
+        return ""
+
+    Name = CircularQueue[CircularHead]
+    CircularQueue[CircularHead] = ""
+
+    CircularHead = CircularHead + 1
+
+    if CircularHead == 5:
+        CircularHead = 0
+
+    NumberItems = NumberItems - 1
+
+    if NumberItems == 0:
+        CircularHead = -1
+        CircularTail = -1
+
+    return Name
 
 
 def GetItem(Position):
-    # Write your code here
-    pass
+    if Position < 0 or Position >= NumberItems:
+        return ""
+
+    Index = CircularHead + Position
+
+    if Index >= 5:
+        Index = Index - 5
+
+    return CircularQueue[Index]
 
 
 # Exercise 3 - The bank
 def Arrive(Name):
-    # Write your code here
-    pass
+    if NumberItems < 5:
+        CircularEnqueue(Name)
+        return "inside"
+    else:
+        if LinearEnqueue(Name):
+            return "outside"
+        else:
+            return "full"
 
 
 def Serve():
-    # Write your code here
-    pass
+    if NumberItems == 0:
+        return ""
 
+    Name = CircularDequeue()
+
+    if LinearCount() > 0:
+        NextName = LinearDequeue()
+        CircularEnqueue(NextName)
+
+    return Name
